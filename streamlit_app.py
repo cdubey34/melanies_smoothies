@@ -3,6 +3,7 @@ import streamlit as st
 import os
 from snowflake.snowpark.functions import col
 import requests
+import pandas as pd
 
 # Write directly to the app
 st.title(f":cup_with_straw: Customize Your Smoothie! :cup_with_straw: ") # {st.__version__}
@@ -19,8 +20,9 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 # my_dataframe = session.table("smoothies.public.fruit_options").select('FRUIT_NAME')
-my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME')) # above line also works (i.e. without col)
-# st.dataframe(data=my_dataframe, use_container_width=True)
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH_ON')) # above line also works (i.e. without col)
+st.dataframe(data=my_dataframe, use_container_width=True)
+st.stop()
 
 ingredients_list = st.multiselect(
     'Choose up to 5 ingredients:',
